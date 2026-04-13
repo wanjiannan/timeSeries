@@ -1,0 +1,87 @@
+ETTh1_seq96_pred96 | best_score=0.761853 | MSE=0.370020 | MAE=0.391833
+Params: batch_size=64, lr=0.0001, patch_len=4, d_model=1024, d_ff=2048, seed=2026
+
+ETTh1_seq96_pred192 | best_score=0.840687 | MSE=0.416761 | MAE=0.423926
+Params: batch_size=32, lr=0.0005, patch_len=4, d_model=1024, d_ff=2048, seed=2022
+
+ETTh1_seq96_pred336 | best_score=0.909190 | MSE=0.466208 | MAE=0.442982
+Params: batch_size=64, lr=0.0001, patch_len=4, d_model=1024, d_ff=4096, seed=2021
+
+ETTh1_seq96_pred720 | best_score=0.924203 | MSE=0.464821 | MAE=0.459382
+Params: batch_size=32, lr=0.0001, patch_len=4, d_model=1024, d_ff=4096, seed=2022
+
+traffic_seq96_pred96 | best_score=nan | MSE=nan | MAE=nan
+Params: batch_size=4, lr=0.0001, patch_len=32, d_model=8192, d_ff=8192, seed=42
+
+electricity_seq96_pred96 | best_score=nan | MSE=nan | MAE=nan
+Params: batch_size=128, lr=0.005, patch_len=16, d_model=4096, d_ff=4096, seed=42
+
+electricity_seq96_pred192 | best_score=nan | MSE=nan | MAE=nan
+Params: batch_size=4, lr=0.005, patch_len=16, d_model=8192, d_ff=8192, seed=42
+
+ETTh2_seq96_pred96 | best_score=0.631248 | MSE=0.289374 | MAE=0.341874
+Params: batch_size=8, lr=0.005, patch_len=4, d_model=1024, d_ff=1024, seed=2027
+
+ETTh2_seq96_pred192 | best_score=0.763361 | MSE=0.369837 | MAE=0.393524
+Params: batch_size=8, lr=0.005, patch_len=4, d_model=512, d_ff=2048, seed=2020
+
+ETTh2_seq96_pred336 | best_score=0.844126 | MSE=0.420645 | MAE=0.423481
+Params: batch_size=16, lr=0.005, patch_len=4, d_model=2048, d_ff=1024, seed=2022
+
+ETTh2_seq96_pred720 | best_score=0.859692 | MSE=0.423104 | MAE=0.436587
+Params: batch_size=64, lr=0.005, patch_len=4, d_model=512, d_ff=2048, seed=2027
+
+ETTm1_seq96_pred96 | best_score=0.653614 | MSE=0.304261 | MAE=0.349354
+Params: batch_size=4, lr=0.0001, patch_len=16, d_model=512, d_ff=2048, seed=2026
+
+ETTm1_seq96_pred192 | best_score=0.725009 | MSE=0.349160 | MAE=0.375849
+Params: batch_size=32, lr=0.0001, patch_len=16, d_model=1024, d_ff=1024, seed=2026
+
+ETTm1_seq96_pred336 | best_score=0.775998 | MSE=0.377995 | MAE=0.398003
+Params: batch_size=32, lr=0.0001, patch_len=16, d_model=1024, d_ff=1024, seed=2027
+
+ETTm1_seq96_pred720 | best_score=0.873097 | MSE=0.437162 | MAE=0.435935
+Params: batch_size=32, lr=0.0001, patch_len=16, d_model=1024, d_ff=2048, seed=2020
+
+ETTm2_seq96_pred96 | best_score=0.409459 | MSE=0.163456 | MAE=0.246003
+Params: batch_size=128, lr=0.005, patch_len=16, d_model=512, d_ff=2048, seed=2026
+
+ETTm2_seq96_pred192 | best_score=0.520672 | MSE=0.230208 | MAE=0.290463
+Params: batch_size=4, lr=0.005, patch_len=16, d_model=1024, d_ff=1024, seed=2026
+
+ETTm2_seq96_pred336 | best_score=0.616601 | MSE=0.288229 | MAE=0.328372
+Params: batch_size=8, lr=0.005, patch_len=16, d_model=1024, d_ff=1024, seed=2027
+
+ETTm2_seq96_pred720 | best_score=0.782384 | MSE=0.392444 | MAE=0.389940
+Params: batch_size=8, lr=0.005, patch_len=16, d_model=1024, d_ff=2048, seed=2026
+
+weather_seq96_pred96 | best_score=0.349701 | MSE=0.151109 | MAE=0.198592
+Params: batch_size=128, lr=0.005, patch_len=4, d_model=4096, d_ff=4096, seed=42
+
+weather_seq96_pred192 | best_score=0.453346 | MSE=0.204619 | MAE=0.248728
+Params: batch_size=32, lr=0.0001, patch_len=4, d_model=128, d_ff=2048, seed=42
+
+weather_seq96_pred336 | best_score=0.547910 | MSE=0.259378 | MAE=0.288532
+Params: batch_size=32, lr=0.0001, patch_len=4, d_model=512, d_ff=2048, seed=2025
+
+weather_seq96_pred720 | best_score=0.681627 | MSE=0.339590 | MAE=0.342037
+Params: batch_size=64, lr=0.0001, patch_len=16, d_model=512, d_ff=2048, seed=42
+
+electricity_seq96_pred336 | best_score=0.427630 | MSE=0.165944 | MAE=0.261686
+Params: batch_size=4, lr=0.0005, patch_len=16, d_model=8192, d_ff=8192, seed=42
+
+electricity_seq96_pred720 | best_score=0.526341 | MSE=0.220520 | MAE=0.305821
+Params: batch_size=128, lr=0.0005, patch_len=16, d_model=4096, d_ff=8192, seed=42
+
+traffic_seq96_pred192 | best_score=0.743179 | MSE=0.465858 | MAE=0.277321
+Params: batch_size=4, lr=0.0001, patch_len=32, d_model=8192, d_ff=8192, seed=42
+
+traffic_seq96_pred336 | best_score=0.752168 | MSE=0.473508 | MAE=0.278660
+Params: batch_size=4, lr=0.0005, patch_len=32, d_model=8192, d_ff=8192, seed=42
+
+traffic_seq96_pred720 | best_score=0.828236 | MSE=0.526156 | MAE=0.302080
+Params: batch_size=4, lr=0.0001, patch_len=32, d_model=8192, d_ff=8192, seed=42
+
+solar_AL_seq96_pred96 | best_score=0.418861 | MSE=0.183796 | MAE=0.235065
+Params: batch_size=8, lr=0.0001, patch_len=4, d_model=1024, d_ff=2048, seed=2022
+

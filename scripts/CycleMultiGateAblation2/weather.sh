@@ -1,0 +1,248 @@
+if [ ! -d "./logs" ]; then
+    mkdir ./logs
+fi
+
+if [ ! -d "./logs/weather" ]; then
+    mkdir ./logs/weather
+fi
+
+if [ ! -d "./logs/weather/CycleMultiGateAblation2" ]; then
+    mkdir ./logs/weather/CycleMultiGateAblation2
+fi
+
+if [ ! -d "./logs/weather/CycleMultiGateAblation2/96" ]; then
+    mkdir ./logs/weather/CycleMultiGateAblation2/96
+fi
+
+if [ ! -d "./logs/weather/CycleMultiGateAblation2/192" ]; then
+    mkdir ./logs/weather/CycleMultiGateAblation2/192
+fi
+
+if [ ! -d "./logs/weather/CycleMultiGateAblation2/336" ]; then
+    mkdir ./logs/weather/CycleMultiGateAblation2/336
+fi
+
+if [ ! -d "./logs/weather/CycleMultiGateAblation2/720" ]; then
+    mkdir ./logs/weather/CycleMultiGateAblation2/720
+fi
+
+export CUDA_VISIBLE_DEVICES=1
+
+model_name=CycleMultiGateAblation2
+model_type=mlp
+
+root_path_name=./dataset/weather
+data_path_name=weather.csv
+model_id_name=weather
+data_name=custom
+
+seq_len=96
+
+for pred_len in  96
+do
+for random_seed in 2020
+do
+for lr in 0.005
+do
+for batch_size in  128 
+do
+for d_model in 4096
+do
+for d_ff in 4096
+do
+
+    log_file=logs/weather/CycleMultiGateAblation2/${pred_len}/${model_name}weather_${seq_len}_${pred_len}_patch_len4_batch_size${batch_size}_lr${lr}_d_model${d_model}_d_ff${d_ff}_seed${random_seed}.log
+
+    if [ -f "$log_file" ]; then
+        echo "[Skip] Already done: $log_file"
+        continue
+    fi
+
+    python -u run_CycleTwo.py \
+      --task_name long_term_forecast \
+      --is_training 1 \
+      --root_path $root_path_name \
+      --data_path $data_path_name \
+      --model_id $model_id_name'_'$seq_len'_'$pred_len \
+      --model $model_name \
+      --data $data_name \
+      --features M \
+      --seq_len $seq_len \
+      --pred_len $pred_len \
+      --d_model $d_model \
+      --d_ff $d_ff \
+      --alpha 1 \
+      --beta 0.5 \
+      --patch_len 4 \
+      --enc_in 21 \
+      --dec_in 21 \
+      --cycle 144 \
+      --multi_cycles 24 144 168 \
+      --model_type $model_type \
+      --train_epochs 30 \
+      --patience 5 \
+      --itr 1 --batch_size $batch_size --learning_rate $lr --random_seed $random_seed \
+      2>&1 | tee logs/weather/CycleMultiGateAblation2/${pred_len}/${model_name}weather_${seq_len}_${pred_len}_patch_len4_batch_size${batch_size}_lr${lr}_d_model${d_model}_d_ff${d_ff}_seed${random_seed}.log
+done
+done
+done
+done
+done
+done
+
+
+for pred_len in  192
+do
+for random_seed in 2020
+do
+for lr in 0.0001
+do
+for batch_size in  32
+do
+for d_model in 128
+do
+for d_ff in 2048
+do
+
+    log_file=logs/weather/CycleMultiGateAblation2/${pred_len}/${model_name}weather_${seq_len}_${pred_len}_patch_len4_batch_size${batch_size}_lr${lr}_d_model${d_model}_d_ff${d_ff}_seed${random_seed}.log
+
+    if [ -f "$log_file" ]; then
+        echo "[Skip] Already done: $log_file"
+        continue
+    fi
+
+    python -u run_CycleTwo.py \
+      --task_name long_term_forecast \
+      --is_training 1 \
+      --root_path $root_path_name \
+      --data_path $data_path_name \
+      --model_id $model_id_name'_'$seq_len'_'$pred_len \
+      --model $model_name \
+      --data $data_name \
+      --features M \
+      --seq_len $seq_len \
+      --pred_len $pred_len \
+      --d_model $d_model \
+      --d_ff $d_ff \
+      --alpha 1 \
+      --beta 0.5 \
+      --patch_len 4 \
+      --enc_in 21 \
+      --dec_in 21 \
+      --cycle 144 \
+      --multi_cycles 24 144 168 \
+      --model_type $model_type \
+      --train_epochs 30 \
+      --patience 5 \
+      --itr 1 --batch_size $batch_size --learning_rate $lr --random_seed $random_seed \
+      2>&1 | tee logs/weather/CycleMultiGateAblation2/${pred_len}/${model_name}weather_${seq_len}_${pred_len}_patch_len4_batch_size${batch_size}_lr${lr}_d_model${d_model}_d_ff${d_ff}_seed${random_seed}.log
+done
+done
+done
+done
+done
+done
+
+for pred_len in  336
+do
+for random_seed in  2020
+do
+for lr in 0.0001
+do
+for batch_size in  32
+do
+for d_model in 512
+do
+for d_ff in 2048
+do
+
+    log_file=logs/weather/CycleMultiGateAblation2/${pred_len}/${model_name}weather_${seq_len}_${pred_len}_patch_len4_batch_size${batch_size}_lr${lr}_d_model${d_model}_d_ff${d_ff}_seed${random_seed}.log
+
+    if [ -f "$log_file" ]; then
+        echo "[Skip] Already done: $log_file"
+        continue
+    fi
+
+    python -u run_CycleTwo.py \
+      --task_name long_term_forecast \
+      --is_training 1 \
+      --root_path $root_path_name \
+      --data_path $data_path_name \
+      --model_id $model_id_name'_'$seq_len'_'$pred_len \
+      --model $model_name \
+      --data $data_name \
+      --features M \
+      --seq_len $seq_len \
+      --pred_len $pred_len \
+      --d_model $d_model \
+      --d_ff $d_ff \
+      --alpha 1 \
+      --beta 0.5 \
+      --patch_len 4 \
+      --enc_in 21 \
+      --dec_in 21 \
+      --cycle 144 \
+      --multi_cycles 24 144 168 \
+      --model_type $model_type \
+      --train_epochs 30 \
+      --patience 5 \
+      --itr 1 --batch_size $batch_size --learning_rate $lr --random_seed $random_seed \
+      2>&1 | tee logs/weather/CycleMultiGateAblation2/${pred_len}/${model_name}weather_${seq_len}_${pred_len}_patch_len4_batch_size${batch_size}_lr${lr}_d_model${d_model}_d_ff${d_ff}_seed${random_seed}.log
+done
+done
+done
+done
+done
+done
+
+for pred_len in  720
+do
+for random_seed in 2020
+do
+for lr in 0.005
+do
+for batch_size in 512
+do
+for d_model in 512
+do
+for d_ff in 2048
+do
+
+    log_file=logs/weather/CycleMultiGateAblation2/${pred_len}/${model_name}weather_${seq_len}_${pred_len}_patch_len16_batch_size${batch_size}_lr${lr}_d_model${d_model}_d_ff${d_ff}_seed${random_seed}.log
+
+    if [ -f "$log_file" ]; then
+        echo "[Skip] Already done: $log_file"
+        continue
+    fi
+
+    python -u run_CycleTwo.py \
+      --task_name long_term_forecast \
+      --is_training 1 \
+      --root_path $root_path_name \
+      --data_path $data_path_name \
+      --model_id $model_id_name'_'$seq_len'_'$pred_len \
+      --model $model_name \
+      --data $data_name \
+      --features M \
+      --seq_len $seq_len \
+      --pred_len $pred_len \
+      --d_model $d_model \
+      --d_ff $d_ff \
+      --alpha 1 \
+      --beta 0.5 \
+      --patch_len 16 \
+      --enc_in 21 \
+      --dec_in 21 \
+      --cycle 144 \
+      --multi_cycles 24 144 168 \
+      --model_type $model_type \
+      --train_epochs 30 \
+      --patience 5 \
+      --itr 1 --batch_size $batch_size --learning_rate $lr --random_seed $random_seed \
+      2>&1 | tee logs/weather/CycleMultiGateAblation2/${pred_len}/${model_name}weather_${seq_len}_${pred_len}_patch_len16_batch_size${batch_size}_lr${lr}_d_model${d_model}_d_ff${d_ff}_seed${random_seed}.log
+done
+done
+done
+done
+done
+done
